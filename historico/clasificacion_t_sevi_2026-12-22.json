@@ -1,55 +1,76 @@
 {
   "usuario_sesion": "t_sevi",
-  "fecha_captura": "2026-11-09T11:25:02.287Z",
+  "fecha_captura": "2026-12-22T11:32:31.464Z",
   "datos": [
     {
       "posicion": 1,
-      "nombreEquipo": "t_sevi",
+      "nombreEquipo": "Los Pollos FC",
       "usuario": "Sin usuario",
-      "puntos": 828.6,
-      "valorEquipo": 516267733
+      "puntos": 1257.1999999999998,
+      "valorEquipo": 428159672
     },
     {
       "posicion": 2,
-      "nombreEquipo": "IES Jose Marin",
+      "nombreEquipo": "Alfonso",
       "usuario": "Sin usuario",
-      "puntos": 751.1,
-      "valorEquipo": 432985957
+      "puntos": 1224.3,
+      "valorEquipo": 416730714
     },
     {
       "posicion": 3,
-      "nombreEquipo": "Picolo",
+      "nombreEquipo": "INTERDEMITENTE",
       "usuario": "Sin usuario",
-      "puntos": 732.3000000000002,
-      "valorEquipo": 404640901
+      "puntos": 1179.1999999999998,
+      "valorEquipo": 479355390
     },
     {
       "posicion": 4,
-      "nombreEquipo": "Domingo Galera García",
+      "nombreEquipo": "Mynabo de Kiev",
       "usuario": "Sin usuario",
-      "puntos": 696.9999999999998,
-      "valorEquipo": 222772573
+      "puntos": 1165.9,
+      "valorEquipo": 385903784
     },
     {
       "posicion": 5,
-      "nombreEquipo": "Manu Carlón",
+      "nombreEquipo": "perezlaja",
       "usuario": "Sin usuario",
-      "puntos": 678.4999999999999,
-      "valorEquipo": 238283436
+      "puntos": 1158.7999999999997,
+      "valorEquipo": 338033683
     },
     {
       "posicion": 6,
-      "nombreEquipo": "javi8103",
+      "nombreEquipo": "La Cucuneta",
       "usuario": "Sin usuario",
-      "puntos": 656.1999999999999,
-      "valorEquipo": 290735896
+      "puntos": 1147.3999999999999,
+      "valorEquipo": 199233813
     },
     {
       "posicion": 7,
-      "nombreEquipo": "pedrocafermat",
+      "nombreEquipo": "F. Martínez",
       "usuario": "Sin usuario",
-      "puntos": 603.7,
-      "valorEquipo": 282254921
+      "puntos": 1018.3,
+      "valorEquipo": 351121259
+    },
+    {
+      "posicion": 8,
+      "nombreEquipo": "javi8103",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
+    },
+    {
+      "posicion": 9,
+      "nombreEquipo": "t_sevi",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
+    },
+    {
+      "posicion": 10,
+      "nombreEquipo": "Picolo",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
     }
   ]
 }

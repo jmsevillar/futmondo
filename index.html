@@ -160,7 +160,7 @@
             const badgeEstado = document.getElementById(idEstado);
 
             try {
-                const respuesta = await fetch('./' + urlArchivo);
+                const respuesta = await fetch('./' + urlArchivo + '?v=' + Date.now(), { cache: 'no-store' });
                 if (!respuesta.ok) throw new Error('No encontrado');
 
                 const data = await respuesta.json();

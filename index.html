@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,9 +7,9 @@
     <title>Clasificación Comunidades Futmondo</title>
     <style>
         /* ESTILOS NATIVOS ESTABLES (Sin dependencias de internet) */
-        body { 
-            background-color: #f3faf6; 
-            color: #234236; 
+        body {
+            background-color: #f3faf6;
+            color: #234236;
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 20px;
@@ -26,15 +27,6 @@
         }
         h1 { font-size: 24px; margin: 0; font-weight: bold; }
         p { color: #557064; font-size: 14px; margin: 5px 0 0; }
-        
-        .status-badge {
-            background: #e2f1e8; 
-            color: #198754; 
-            font-size: 12px; 
-            font-weight: bold; 
-            padding: 4px 8px; 
-            border-radius: 7px;
-        }
 
         /* TARJETAS CONTENEDORAS */
         section {
@@ -124,15 +116,12 @@
 <body>
 
     <div class="container">
-        
+
         <!-- CABECERA DE LA APP -->
         <header>
             <div>
                 <h1>🏆 Panel de Divisiones</h1>
                 <p id="fecha-actualizacion">Actualizando jornada...</p>
-            </div>
-            <div>
-                <span class="status-badge">🟢 Producción Activa</span>
             </div>
         </header>
 
@@ -161,59 +150,65 @@
     </div>
 
     <script>
-        // CONFIGURACIÓN DE LOS DOS ARCHIVOS REQUERIDOS EN TU REPOSITORIO
-        const archivoPrimera = 'clasificacion_t_sevi_2026-11-09.json'; 
-        const archivoSegunda = 'clasificacion_t_sevi_2026-11-09.json';          
+        // ARCHIVOS JSON FIJOS EN EL MISMO DIRECTORIO
+        const archivoPrimera = 'clasificacion_t_sevi.json';
+        const archivoSegunda = 'clasificacion_domi_gg_94.json';
 
         const fechaActualizacion = document.getElementById('fecha-actualizacion');
 
         async function procesarYRenderizar(urlArchivo, idContenedor, idEstado, esPrimera) {
             const contenedor = document.getElementById(idContenedor);
             const badgeEstado = document.getElementById(idEstado);
-            
+
             try {
                 const respuesta = await fetch('./' + urlArchivo);
                 if (!respuesta.ok) throw new Error('No encontrado');
-                
+
                 const data = await respuesta.json();
-                
+
                 const fechaFichero = new Date(data.fecha_captura);
-                fechaActualizacion.textContent = `Último reporte: ${fechaFichero.toLocaleDateString('es-ES', { dateStyle: 'long' })} a las ${fechaFichero.toLocaleTimeString('es-ES', { timeStyle: 'short' })}`;
-                
+
+                if (!isNaN(fechaFichero.getTime())) {
+                    fechaActualizacion.textContent =
+                        `Último reporte: ${fechaFichero.toLocaleDateString('es-ES', { dateStyle: 'long' })} a las ${fechaFichero.toLocaleTimeString('es-ES', { timeStyle: 'short' })}`;
+                }
+
                 badgeEstado.className = "badge-sync";
                 badgeEstado.textContent = "Al día";
                 contenedor.innerHTML = '';
 
                 data.datos.forEach(eq => {
-                    const numeroLimpio = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(eq.valorEquipo);
-                    const valorConEuro = `${numeroLimpio} €`;
+                    const numeroLimpio = new Intl.NumberFormat('es-ES', {
+                        maximumFractionDigits: 0
+                    }).format(eq.valorEquipo);
 
+                    const valorConEuro = `${numeroLimpio} €`;
                     const puntosRedondeados = Number(eq.puntos).toFixed(1);
                     const nombreClub = eq.nombreEquipo || "Equipo Futmondo";
 
                     const item = document.createElement('div');
                     item.className = "fila-usuario";
 
-                    // ASIGNACIÓN DE COLORES NATIVOS EXCLUSIVOS SEGÚN TUS CONDICIONES
-                    let estiloInline = "background-color: #f1f5f3; color: #557064;"; // Gris por defecto
-                    
+                    // ASIGNACIÓN DE COLORES SEGÚN DIVISIÓN
+                    let estiloInline = "background-color: #f1f5f3; color: #557064;";
+
                     if (esPrimera) {
                         if (eq.posicion === 1) {
-                            estiloInline = "background-color: #198754; color: #ffffff;"; // 1º Primera: Verde fuerte
+                            estiloInline = "background-color: #198754; color: #ffffff;";
                         } else if (eq.posicion === 4) {
-                            estiloInline = "background-color: #fef3c7; color: #d97706;"; // 4º Primera: Naranja Playoff
+                            estiloInline = "background-color: #fef3c7; color: #d97706;";
                         } else if (eq.posicion === 5 || eq.posicion === 6 || eq.posicion === 7) {
-                            estiloInline = "background-color: #fde8e8; color: #dc2626;"; // 5,6,7 Primera: Rojo Descenso
+                            estiloInline = "background-color: #fde8e8; color: #dc2626;";
                         }
                     } else {
                         if (eq.posicion === 1 || eq.posicion === 2 || eq.posicion === 3) {
-                            estiloInline = "background-color: #e0f2fe; color: #0369a1;"; // 1,2,3 Segunda: Azul Ascenso
+                            estiloInline = "background-color: #e0f2fe; color: #0369a1;";
                         } else if (eq.posicion === 4) {
-                            estiloInline = "background-color: #fef3c7; color: #d97706;"; // 4º Segunda: Naranja Playoff
+                            estiloInline = "background-color: #fef3c7; color: #d97706;";
                         }
                     }
 
-                    // Inyección en las 4 columnas estables y alineadas horizontalmente
+                    // INYECCIÓN EN LAS 4 COLUMNAS
                     item.innerHTML = `
                         <div class="col-posicion">
                             <span class="pos-number" style="${estiloInline}">
@@ -230,25 +225,41 @@
                             <span>${valorConEuro}</span>
                         </div>
                     `;
+
                     contenedor.appendChild(item);
                 });
 
             } catch (error) {
-                console.error(error);
+                console.error('Error cargando ' + urlArchivo, error);
+
                 badgeEstado.style.backgroundColor = "#fde8e8";
                 badgeEstado.style.color = "#dc2626";
                 badgeEstado.textContent = "Pendiente";
+
                 contenedor.innerHTML = `
                     <div style="padding: 24px 0; text-align: center; color: #557064; font-size: 14px;">
-                        No se ha podido leer el archivo <code style="background: #f1f5f3; padding: 2px 4px; border-radius: 4px; color: #198754; font-family: monospace;">${urlArchivo}</code>.
+                        No se ha podido leer el archivo
+                        <code style="background: #f1f5f3; padding: 2px 4px; border-radius: 4px; color: #198754; font-family: monospace;">${urlArchivo}</code>.
                     </div>
                 `;
             }
         }
 
-        // Ejecución forzando la lógica cromática simétrica
-        procesarYRenderizar(archivoPrimera, 'tabla-primera', 'estado-l1', true);
-        procesarYRenderizar(archivoSegunda, 'tabla-segunda', 'estado-l2', false);
+        // CARGA DE LAS DOS CLASIFICACIONES
+        procesarYRenderizar(
+            archivoPrimera,
+            'tabla-primera',
+            'estado-l1',
+            true
+        );
+
+        procesarYRenderizar(
+            archivoSegunda,
+            'tabla-segunda',
+            'estado-l2',
+            false
+        );
     </script>
 </body>
 </html>
+```

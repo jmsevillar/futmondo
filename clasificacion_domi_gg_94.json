@@ -1,0 +1,76 @@
+{
+  "usuario_sesion": "domi_gg_94",
+  "fecha_captura": "2026-12-22T09:14:25.018Z",
+  "datos": [
+    {
+      "posicion": 1,
+      "nombreEquipo": "t_sevi",
+      "usuario": "Sin usuario",
+      "puntos": 1269.6,
+      "valorEquipo": 487333846
+    },
+    {
+      "posicion": 2,
+      "nombreEquipo": "Picolo",
+      "usuario": "Sin usuario",
+      "puntos": 1157.7000000000003,
+      "valorEquipo": 497165952
+    },
+    {
+      "posicion": 3,
+      "nombreEquipo": "IES Jose Marin",
+      "usuario": "Sin usuario",
+      "puntos": 1092.4,
+      "valorEquipo": 418802554
+    },
+    {
+      "posicion": 4,
+      "nombreEquipo": "javi8103",
+      "usuario": "Sin usuario",
+      "puntos": 1073.9,
+      "valorEquipo": 338898359
+    },
+    {
+      "posicion": 5,
+      "nombreEquipo": "Domingo Galera García",
+      "usuario": "Sin usuario",
+      "puntos": 1051.6999999999998,
+      "valorEquipo": 278041536
+    },
+    {
+      "posicion": 6,
+      "nombreEquipo": "Manu Carlón",
+      "usuario": "Sin usuario",
+      "puntos": 1043.8,
+      "valorEquipo": 279263186
+    },
+    {
+      "posicion": 7,
+      "nombreEquipo": "pedrocafermat",
+      "usuario": "Sin usuario",
+      "puntos": 964.8000000000001,
+      "valorEquipo": 341831376
+    },
+    {
+      "posicion": 8,
+      "nombreEquipo": "juancarlosgilrodriguez",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
+    },
+    {
+      "posicion": 9,
+      "nombreEquipo": "La Cucuneta",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
+    },
+    {
+      "posicion": 10,
+      "nombreEquipo": "F. Martínez",
+      "usuario": "Sin usuario",
+      "puntos": 0,
+      "valorEquipo": 0
+    }
+  ]
+}

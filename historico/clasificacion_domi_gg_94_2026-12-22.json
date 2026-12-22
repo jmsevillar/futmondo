@@ -1,34 +1,34 @@
 {
   "usuario_sesion": "domi_gg_94",
-  "fecha_captura": "2026-12-22T11:33:04.113Z",
+  "fecha_captura": "2026-12-22T12:10:05.978Z",
   "datos": [
     {
       "posicion": 1,
-      "nombreEquipo": "IES Jose Marin",
+      "nombreEquipo": "Domingo Galera García",
       "usuario": "Sin usuario",
-      "puntos": 1092.4,
-      "valorEquipo": 418802554
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 2,
-      "nombreEquipo": "Domingo Galera García",
+      "nombreEquipo": "Manu Carlón",
       "usuario": "Sin usuario",
-      "puntos": 1051.6999999999998,
-      "valorEquipo": 278041536
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 3,
-      "nombreEquipo": "Manu Carlón",
+      "nombreEquipo": "pedrocafermat",
       "usuario": "Sin usuario",
-      "puntos": 1043.8,
-      "valorEquipo": 279263186
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 4,
-      "nombreEquipo": "pedrocafermat",
+      "nombreEquipo": "IES Jose Marin",
       "usuario": "Sin usuario",
-      "puntos": 964.8000000000001,
-      "valorEquipo": 342411392
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 5,

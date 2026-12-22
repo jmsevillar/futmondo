@@ -1,72 +1,51 @@
 {
   "usuario_sesion": "t_sevi",
-  "fecha_captura": "2026-12-22T11:32:31.464Z",
+  "fecha_captura": "2026-12-22T12:09:34.006Z",
   "datos": [
     {
       "posicion": 1,
-      "nombreEquipo": "Los Pollos FC",
+      "nombreEquipo": "INTERDEMITENTE",
       "usuario": "Sin usuario",
-      "puntos": 1257.1999999999998,
-      "valorEquipo": 428159672
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 2,
       "nombreEquipo": "Alfonso",
       "usuario": "Sin usuario",
-      "puntos": 1224.3,
-      "valorEquipo": 416730714
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 3,
-      "nombreEquipo": "INTERDEMITENTE",
+      "nombreEquipo": "Los Pollos FC",
       "usuario": "Sin usuario",
-      "puntos": 1179.1999999999998,
-      "valorEquipo": 479355390
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 4,
       "nombreEquipo": "Mynabo de Kiev",
       "usuario": "Sin usuario",
-      "puntos": 1165.9,
-      "valorEquipo": 385903784
+      "puntos": 0,
+      "valorEquipo": 0
     },
     {
       "posicion": 5,
-      "nombreEquipo": "perezlaja",
-      "usuario": "Sin usuario",
-      "puntos": 1158.7999999999997,
-      "valorEquipo": 338033683
-    },
-    {
-      "posicion": 6,
-      "nombreEquipo": "La Cucuneta",
-      "usuario": "Sin usuario",
-      "puntos": 1147.3999999999999,
-      "valorEquipo": 199233813
-    },
-    {
-      "posicion": 7,
-      "nombreEquipo": "F. Martínez",
-      "usuario": "Sin usuario",
-      "puntos": 1018.3,
-      "valorEquipo": 351121259
-    },
-    {
-      "posicion": 8,
       "nombreEquipo": "javi8103",
       "usuario": "Sin usuario",
       "puntos": 0,
       "valorEquipo": 0
     },
     {
-      "posicion": 9,
+      "posicion": 6,
       "nombreEquipo": "t_sevi",
       "usuario": "Sin usuario",
       "puntos": 0,
       "valorEquipo": 0
     },
     {
-      "posicion": 10,
+      "posicion": 7,
       "nombreEquipo": "Picolo",
       "usuario": "Sin usuario",
       "puntos": 0,

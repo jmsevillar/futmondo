@@ -1,0 +1,52 @@
+name: Actualizar clasificaciones Futmondo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Ejecutar cuenta 1
+        env:
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_TSEVI_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_TSEVI_SECRET }}
+        run: |
+          node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
+          archivo=$(ls -t clasificacion_t_sevi_*.json | head -n 1)
+          cp "$archivo" clasificacion_t_sevi.json
+
+      - name: Ejecutar cuenta 2
+        env:
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_DOPO_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_DOPO_SECRET }}
+        run: |
+          node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
+          archivo=$(ls -t clasificacion_domi_gg_94_*.json | head -n 1)
+          cp "$archivo" clasificacion_domi_gg_94.json
+
+      - name: Guardar clasificaciones en GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clasificacion_t_sevi.json clasificacion_domi_gg_94.json
+          git diff --cached --quiet || git commit -m "Actualizar clasificaciones Futmondo"
+          git push

@@ -2,6 +2,8 @@ name: Actualizar clasificaciones Futmondo
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 */3 * *'
 
 permissions:
   contents: write
@@ -27,8 +29,8 @@ jobs:
 
       - name: Ejecutar cuenta 1
         env:
-          FUTMONDO_USER: ${{ secrets.FUTMONDO_TSEVI_NAME}}
-          FUTMONDO_PASS: ${{ secrets.FUTMONDO_TSEVI_SECRET}}
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_TSEVI_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_TSEVI_SECRET }}
         run: |
           node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
           archivo=$(ls -t clasificacion_t_sevi_*.json | head -n 1)
@@ -36,17 +38,24 @@ jobs:
 
       - name: Ejecutar cuenta 2
         env:
-          FUTMONDO_USER: ${{ secrets.FUTMONDO_DOPO_NAME}}
-          FUTMONDO_PASS: ${{ secrets.FUTMONDO_DOPO_SECRET}}
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_DOPO_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_DOPO_SECRET }}
         run: |
           node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
           archivo=$(ls -t clasificacion_domi_gg_94_*.json | head -n 1)
           cp "$archivo" clasificacion_domi_gg_94.json
 
+      - name: Crear copia historica
+        run: |
+          fecha=$(TZ=Europe/Madrid date +%F)
+          mkdir -p historico
+          cp clasificacion_t_sevi.json "historico/clasificacion_t_sevi_$fecha.json"
+          cp clasificacion_domi_gg_94.json "historico/clasificacion_domi_gg_94_$fecha.json"
+
       - name: Guardar clasificaciones en GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add clasificacion_t_sevi.json clasificacion_domi_gg_94.json
+          git add clasificacion_t_sevi.json clasificacion_domi_gg_94.json historico/
           git diff --cached --quiet || git commit -m "Actualizar clasificaciones Futmondo"
           git push

@@ -1,4 +1,4 @@
-nname: Actualizar clasificaciones Futmondo
+name: Actualizar clasificaciones Futmondo
 
 on:
   workflow_dispatch:
@@ -27,8 +27,8 @@ jobs:
 
       - name: Ejecutar cuenta 1
         env:
-          FUTMONDO_TSEVI_NAME: ${{ secrets.FUTMONDO_TSEVI_NAME }}
-          FUTMONDO_TSEVI_SECRET: ${{ secrets.FUTMONDO_TSEVI_SECRET }}
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_TSEVI_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_TSEVI_SECRET }}
         run: |
           node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
           archivo=$(ls -t clasificacion_t_sevi_*.json | head -n 1)
@@ -36,8 +36,8 @@ jobs:
 
       - name: Ejecutar cuenta 2
         env:
-          FUTMONDO_DOPO_NAME: ${{ secrets.FUTMONDO_DOPO_NAME }}
-          FUTMONDO_DOPO_SECRET: ${{ secrets.FUTMONDO_DOPO_SECRET }}
+          FUTMONDO_USER: ${{ secrets.FUTMONDO_DOPO_NAME }}
+          FUTMONDO_PASS: ${{ secrets.FUTMONDO_DOPO_SECRET }}
         run: |
           node clasificacion_futmondo_generico.js "$FUTMONDO_USER" "$FUTMONDO_PASS"
           archivo=$(ls -t clasificacion_domi_gg_94_*.json | head -n 1)
